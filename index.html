@@ -5098,7 +5098,7 @@ function exportKiemKeC53C32Xlsx() {
     alert('Thư viện xuất Excel chưa tải xong. Vui lòng kiểm tra kết nối mạng và thử lại.');
     return;
   }
-  const activeAssets = assets.filter(a => a.status !== 'DA_THANH_LY');
+  const activeAssets = (appData.assets || []).filter(a => a.status !== 'DA_THANH_LY');
   const tscdList = activeAssets.filter(a => a.loai === 'TSCĐ');
   const ccdcList = activeAssets.filter(a => a.loai === 'CCDC');
 
@@ -5123,9 +5123,9 @@ function exportKiemKeC53C32Xlsx() {
       Number(a.sl || 1),
       Number(a.ng_gia || 0),
       Number(a.gtcl || 0),
-      a.audited ? Number(a.sl || 1) : 0,
-      a.audited ? 0 : -Number(a.sl || 1),
-      a.audited ? 'Đã kiểm kê' : 'Chưa kiểm kê',
+      appData.auditedIds[a.id] ? Number(a.sl || 1) : 0,
+      appData.auditedIds[a.id] ? 0 : -Number(a.sl || 1),
+      appData.auditedIds[a.id] ? 'Đã kiểm kê' : 'Chưa kiểm kê',
       [a.phong, a.cbcc, a.note].filter(Boolean).join(' • ')
     ]);
     return XLSX.utils.aoa_to_sheet(header.concat(rows));
@@ -5150,9 +5150,9 @@ function exportKiemKeC53C32Xlsx() {
       'Cái/Bộ',
       Number(a.sl || 1),
       Number(a.ng_gia || 0),
-      a.audited ? Number(a.sl || 1) : 0,
-      a.audited ? 0 : -Number(a.sl || 1),
-      a.audited ? 'Đã kiểm kê' : 'Chưa kiểm kê',
+      appData.auditedIds[a.id] ? Number(a.sl || 1) : 0,
+      appData.auditedIds[a.id] ? 0 : -Number(a.sl || 1),
+      appData.auditedIds[a.id] ? 'Đã kiểm kê' : 'Chưa kiểm kê',
       [a.phong, a.cbcc, a.note].filter(Boolean).join(' • ')
     ]);
     return XLSX.utils.aoa_to_sheet(header.concat(rows));
